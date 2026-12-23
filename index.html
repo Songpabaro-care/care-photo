@@ -16,11 +16,11 @@
 <body>
 <script>
 /* "케어 사진" 홈 화면 앱: 케어 노트와 겹치지 않는 주소라 따로 설치돼요.
-   같은 사이트라 기기 승인·저장 정보는 케어 노트와 같이 써요. 케어 노트의 '사진 먼저 찍기' 화면을 안에 그대로 띄워요. */
+   같은 사이트라 기기 승인·저장 정보는 케어 노트와 같이 써요. 케어 노트 저장소의 가벼운 사진 화면(cam.html)을 안에 띄워요. */
 (function(){
  var app=false;try{app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
  if(app||location.search==="?go"){
-  var f=document.createElement("iframe");f.title="케어 사진";f.allow="camera; microphone; clipboard-read; clipboard-write; fullscreen";f.src="../songpabaro-care/index.html#phq";document.body.appendChild(f);return}
+  document.body.style.background="#000";var f=document.createElement("iframe");f.title="케어 사진";f.allow="camera; microphone; clipboard-read; clipboard-write; fullscreen";f.src="../songpabaro-care/cam.html";document.body.appendChild(f);return}
  var m=document.createElement("main");
  m.innerHTML='<h1>📸 케어 사진 설치</h1><p><b>갤럭시</b>: 크롬 오른쪽 위 ⋮ → "홈 화면에 추가" → "설치"</p><p><b>아이폰</b>: 사파리 공유 버튼 → "홈 화면에 추가"</p><a href="?go">지금 바로 열어 보기</a><small>사진은 이 기기에만 담기고, 환축 카드를 고르면 서버 PC로 가요.</small>';
  document.body.appendChild(m)})();
