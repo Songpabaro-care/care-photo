@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="케어 사진">
+<meta name="theme-color" content="#0b7a75">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>케어 사진</title>
+<style>html,body{margin:0;height:100%;background:#eef2f1;color:#17302d;font-family:system-ui,"Noto Sans KR",sans-serif}iframe{border:0;width:100%;height:100%;display:block}main{max-width:380px;margin:0 auto;padding:40px 24px;text-align:center}h1{font-size:22px}p{line-height:1.6}a{display:block;margin:12px 0;padding:14px;border-radius:12px;background:#0b7a75;color:#fff;font-weight:800;text-decoration:none}small{color:#566664}</style>
+</head>
+<body>
+<script>
+/* "케어 사진" 홈 화면 앱: 케어 노트와 겹치지 않는 주소라 따로 설치돼요.
+   같은 사이트라 기기 승인·저장 정보는 케어 노트와 같이 써요. 케어 노트의 '사진 먼저 찍기' 화면을 안에 그대로 띄워요. */
+(function(){
+ var app=false;try{app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
+ if(app||location.search==="?go"){
+  var f=document.createElement("iframe");f.title="케어 사진";f.allow="camera; microphone; clipboard-read; clipboard-write; fullscreen";f.src="../songpabaro-care/index.html#phq";document.body.appendChild(f);return}
+ var m=document.createElement("main");
+ m.innerHTML='<h1>📸 케어 사진 설치</h1><p><b>갤럭시</b>: 크롬 오른쪽 위 ⋮ → "홈 화면에 추가" → "설치"</p><p><b>아이폰</b>: 사파리 공유 버튼 → "홈 화면에 추가"</p><a href="?go">지금 바로 열어 보기</a><small>사진은 이 기기에만 담기고, 환축 카드를 고르면 서버 PC로 가요.</small>';
+ document.body.appendChild(m)})();
+</script>
+</body>
+</html>
